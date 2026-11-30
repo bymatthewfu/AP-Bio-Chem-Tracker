@@ -201,7 +201,7 @@ const wkStart = w => w <= 1 ? START : new Date(2026, 10, 30 + (w-2)*7);
 const wkEnd = w => w >= WEEKS ? CONTENT_END : w <= 1 ? new Date(2026, 10, 29) : new Date(2026, 10, 30 + (w-2)*7 + 6);
 const fmtLong = d => d.toLocaleDateString("en-CA",{weekday:"long", month:"long", day:"numeric"});
 const fmtShort = d => d.toLocaleDateString("en-CA",{weekday:"long", month:"short", day:"numeric"});
-function curWeek(){ const t = today(); if (t < START) return 0; if (t > CONTENT_END) return WEEKS + 1; if (t < WEEK2) return 1; return Math.min(WEEKS, Math.floor(Math.round((t - WEEK2)/DAY)/7) + 2); }
+function curWeek(){ const t = new Date(Date.now() + 4*36e5); t.setHours(0,0,0,0); if (t < START) return 0; if (t > CONTENT_END) return WEEKS + 1; if (t < WEEK2) return 1; return Math.min(WEEKS, Math.floor(Math.round((t - WEEK2)/DAY)/7) + 2); }
 const shownWeek = () => { const w = curWeek(); return w === 0 ? 1 : Math.min(w, WEEKS); };
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 const ordinal = n => n + (["th","st","nd","rd"][(n % 100 > 10 && n % 100 < 14) ? 0 : (n % 10 < 4 ? n % 10 : 0)]);
@@ -287,8 +287,8 @@ function renderBoard(view){
   }
   const cleared = R.filter(r => r.dueBy && r.dueDone === r.dueBy).map(r => r.p.name);
   const sub = w > WEEKS ? "Content finished. April is for review." :
-    cleared.length ? `${andList(cleared)} ${cleared.length > 1 ? "have" : "has"} done everything due by ${fmtShort(wkEnd(sw))}.` :
-    `Due by ${fmtShort(wkEnd(sw))}.`;
+    cleared.length ? `${andList(cleared)} ${cleared.length > 1 ? "have" : "has"} done everything due by ${fmtShort(wkEnd(sw))} at 7:59 pm.` :
+    `Due by ${fmtShort(wkEnd(sw))} at 7:59 pm.`;
   view.append(el("section",{class:"board", "aria-labelledby":"st-title"},
     el("div",{class:"week-head"}, el("h2",{id:"st-title", text:"Standings"}), el("p",{text:sub})),
     rows,
@@ -310,7 +310,7 @@ function renderBoard(view){
     races.append(el("article",{class:"sheet " + s.id},
       el("div",{class:"sheet-top"}, el("h2",{text:s.name}), el("span",{class:"race-meta", text:`${dd} ${dd === 1 ? "day" : "days"} to the exam`})),
       lanes,
-      el("div",{class:"legend"}, el("span",{}, el("i",{class:"b on"}), "Lessons done"), el("span",{}, el("i",{class:"pl"}), "Due by Sunday"))));
+      el("div",{class:"legend"}, el("span",{}, el("i",{class:"b on"}), "Lessons done"), el("span",{}, el("i",{class:"pl"}), "Due by Sunday, 7:59 pm"))));
   }
   view.append(races);
 }
